@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AURA &amp; ESSENCE — Nước hoa Niche cao cấp</title>
+<meta name="description" content="AURA & ESSENCE – nước hoa niche chế tác thủ công tại Grasse. Quiet Luxury cho những tâm hồn tinh tế.">
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<!-- Tailwind CSS (CDN) -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          cream: '#FAF8F5',
+          charcoal: '#121212',
+          ink: '#1E1E1E',
+          ivory: '#F5F5F0',
+          gold: '#C5A059',
+          champagne: '#D4AF37'
+        },
+        fontFamily: {
+          serif: ['"Cormorant Garamond"', 'serif'],
+          sans: ['"Plus Jakarta Sans"', 'sans-serif']
+        }
+      }
+    }
+  }
+</script>
+
+<!-- Lucide Icons (CDN) -->
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<style>
+  body { background:#FAF8F5; color:#1E1E1E; font-family:'Plus Jakarta Sans',sans-serif; -webkit-font-smoothing:antialiased; }
+  ::selection { background:#C5A059; color:#fff; }
+  html { scroll-padding-top: 80px; }
+
+  /* ---------- Header ---------- */
+  #header { transition: padding .4s ease, background .4s ease, box-shadow .4s ease; background: rgba(250,248,245,.72); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom:1px solid rgba(197,160,89,.18); }
+  #header.shrink { padding-top:.4rem; padding-bottom:.4rem; background: rgba(250,248,245,.9); box-shadow:0 6px 30px rgba(0,0,0,.05); }
+  #header .header-inner { transition: height .4s ease; height:84px; }
+  #header.shrink .header-inner { height:60px; }
+  .nav-link { position:relative; font-size:.72rem; letter-spacing:.2em; text-transform:uppercase; }
+  .nav-link::after { content:''; position:absolute; left:0; bottom:-6px; width:0; height:1px; background:#C5A059; transition:width .4s; }
+  .nav-link:hover::after { width:100%; }
+
+  /* ---------- Buttons ---------- */
+  .btn-gold { position:relative; overflow:hidden; border:1px solid #C5A059; color:#fff; background:#C5A059; letter-spacing:.2em; text-transform:uppercase; font-size:.72rem; transition:color .5s; z-index:0; }
+  .btn-gold::before { content:''; position:absolute; inset:0; background:#121212; transform:translateX(-101%); transition:transform .5s cubic-bezier(.7,0,.2,1); z-index:-1; }
+  .btn-gold:hover::before { transform:translateX(0); }
+  .btn-gold:hover { color:#D4AF37; border-color:#121212; }
+  .btn-outline { position:relative; overflow:hidden; border:1px solid currentColor; letter-spacing:.2em; text-transform:uppercase; font-size:.72rem; transition:color .5s, border-color .5s; z-index:0; }
+  .btn-outline::before { content:''; position:absolute; inset:0; background:#C5A059; transform:translateY(101%); transition:transform .5s cubic-bezier(.7,0,.2,1); z-index:-1; }
+  .btn-outline:hover::before { transform:translateY(0); }
+  .btn-outline:hover { color:#fff; border-color:#C5A059; }
+
+  /* ---------- Marquee ---------- */
+  .marquee { display:flex; width:max-content; animation: marquee 38s linear infinite; }
+  .marquee:hover { animation-play-state: paused; }
+  @keyframes marquee { from { transform:translateX(0); } to { transform:translateX(-50%); } }
+
+  /* ---------- Scroll reveal ---------- */
+  .reveal { opacity:0; transform:translateY(40px); transition: opacity 1s cubic-bezier(.2,.7,.2,1), transform 1s cubic-bezier(.2,.7,.2,1); }
+  .reveal.scale { transform:translateY(24px) scale(.96); }
+  .reveal.visible { opacity:1; transform:none; }
+  .delay-1 { transition-delay:.1s } .delay-2 { transition-delay:.2s } .delay-3 { transition-delay:.3s }
+
+  /* ---------- Product card ---------- */
+  .card-img { transition: opacity .7s ease, transform 1.2s cubic-bezier(.2,.7,.2,1); }
+  .product-card .img-b { opacity:0; }
+  .product-card:hover .img-b { opacity:1; }
+  .product-card:hover .card-img { transform:scale(1.05); }
+  .quick-add { transform:translateY(100%); transition: transform .5s cubic-bezier(.7,0,.2,1); }
+  .product-card:hover .quick-add { transform:translateY(0); }
+  @media (hover:none) { .quick-add { transform:translateY(0); } }
+
+  /* ---------- Tabs ---------- */
+  .tab-btn { position:relative; padding:.5rem 0; letter-spacing:.18em; text-transform:uppercase; font-size:.72rem; color:#777; transition:color .3s; }
+  .tab-btn::after { content:''; position:absolute; left:0; right:0; bottom:0; height:1px; background:#C5A059; transform:scaleX(0); transition:transform .4s; }
+  .tab-btn.active, .tab-btn:hover { color:#1E1E1E; }
+  .tab-btn.active::after { transform:scaleX(1); }
+  #grid { transition: opacity .35s ease, transform .35s ease; }
+  #grid.fading { opacity:0; transform:translateY(12px); }
+
+  /* ---------- Overlays ---------- */
+  .overlay { position:fixed; inset:0; background:rgba(18,18,18,.55); backdrop-filter:blur(3px); opacity:0; pointer-events:none; transition:opacity .4s; z-index:60; }
+  .overlay.open { opacity:1; pointer-events:auto; }
+  #cart-panel { transform:translateX(100%); transition:transform .6s cubic-bezier(.7,0,.2,1); }
+  #cart-panel.open { transform:translateX(0); }
+  #search-panel { transform:translateY(-100%); transition:transform .5s cubic-bezier(.7,0,.2,1); }
+  #search-panel.open { transform:translateY(0); }
+  #mobile-menu { transform:translateX(-100%); transition:transform .5s cubic-bezier(.7,0,.2,1); }
+  #mobile-menu.open { transform:translateX(0); }
+  .modal { opacity:0; pointer-events:none; transition:opacity .4s; }
+  .modal.open { opacity:1; pointer-events:auto; }
+  .modal .modal-box { transform:translateY(30px) scale(.98); transition:transform .5s cubic-bezier(.2,.7,.2,1); }
+  .modal.open .modal-box { transform:none; }
+
+  /* ---------- Quiz ---------- */
+  .quiz-opt { border:1px solid rgba(245,245,240,.2); transition: all .4s; }
+  .quiz-opt:hover { border-color:#C5A059; background:rgba(197,160,89,.1); transform:translateY(-3px); }
+  .quiz-step { animation: fadeUp .7s ease both; }
+  @keyframes fadeUp { from { opacity:0; transform:translateY(20px);} to { opacity:1; transform:none; } }
+
+  /* ---------- Misc ---------- */
+  .no-scrollbar::-webkit-scrollbar { display:none; } .no-scrollbar { scrollbar-width:none; }
+  .hero-zoom { animation: heroZoom 22s ease-in-out infinite alternate; }
+  @keyframes heroZoom { from { transform:scale(1);} to { transform:scale(1.12);} }
+  .gold-line { height:1px; width:60px; background:#C5A059; }
+  .size-btn { border:1px solid #d9d3c7; transition:all .3s; }
+  .size-btn.active { border-color:#C5A059; background:#C5A059; color:#fff; }
+  .toast { transform:translate(-50%,30px); opacity:0; transition: all .5s; }
+  .toast.show { transform:translate(-50%,0); opacity:1; }
+  input:focus { outline:none; }
+  body.lock { overflow:hidden; }
+</style>
+</head>
+
+<body>
+
+<!-- =============== SEARCH PANEL =============== -->
+<div id="search-panel" class="fixed top-0 inset-x-0 z-[70] bg-cream shadow-2xl">
+  <div class="max-w-4xl mx-auto px-6 py-10">
+    <div class="flex items-center gap-4 border-b border-gold/50 pb-3">
+      <i data-lucide="search" class="w-5 h-5 text-gold"></i>
+      <input id="search-input" type="text" placeholder="Tìm tên nước hoa, nốt hương: hoa hồng, gỗ đàn hương…" class="flex-1 bg-transparent font-serif text-2xl placeholder:text-neutral-400">
+      <button id="search-close" aria-label="Đóng"><i data-lucide="x" class="w-5 h-5"></i></button>
+    </div>
+    <div id="search-results" class="mt-6 grid sm:grid-cols-2 gap-3 max-h-[50vh] overflow-y-auto"></div>
+  </div>
+</div>
+
+<!-- =============== MOBILE MENU =============== -->
+<aside id="mobile-menu" class="fixed top-0 left-0 bottom-0 w-[80%] max-w-sm bg-charcoal text-ivory z-[75] p-8 flex flex-col">
+  <button id="menu-close" class="self-end mb-10" aria-label="Đóng"><i data-lucide="x" class="w-6 h-6"></i></button>
+  <nav class="flex flex-col gap-7 font-serif text-3xl">
+    <a href="#collection" class="m-link">Bộ sưu tập</a>
+    <a href="#story" class="m-link">Câu chuyện</a>
+    <a href="#finder" class="m-link">Tìm mùi hương</a>
+    <a href="#about" class="m-link">Về chúng tôi</a>
+  </nav>
+</aside>
+
+<!-- =============== HEADER =============== -->
+<header id="header" class="sticky top-0 z-50">
+  <div class="header-inner max-w-[1400px] mx-auto px-5 lg:px-10 grid grid-cols-3 items-center">
+    <!-- Trái: menu -->
+    <div class="flex items-center gap-8">
+      <button id="menu-open" class="lg:hidden" aria-label="Menu"><i data-lucide="menu" class="w-5 h-5"></i></button>
+      <nav class="hidden lg:flex gap-8">
+        <a class="nav-link" href="#collection">Bộ sưu tập</a>
+        <a class="nav-link" href="#story">Câu chuyện</a>
+        <a class="nav-link" href="#finder">Tìm mùi hương</a>
+        <a class="nav-link" href="#about">Về chúng tôi</a>
+      </nav>
+    </div>
+    <!-- Giữa: logo -->
+    <a href="#top" class="text-center leading-none">
+      <span class="block font-serif text-2xl lg:text-3xl tracking-[.35em] font-medium">AURA</span>
+      <span class="block font-serif italic text-gold text-xs lg:text-sm tracking-[.5em] mt-1">&amp; essence</span>
+    </a>
+    <!-- Phải: icon -->
+    <div class="flex items-center justify-end gap-4 lg:gap-6">
+      <button id="search-open" aria-label="Tìm kiếm"><i data-lucide="search" class="w-5 h-5"></i></button>
+      <button id="account-btn" class="hidden sm:block" aria-label="Tài khoản"><i data-lucide="user" class="w-5 h-5"></i></button>
+      <button id="cart-open" class="relative" aria-label="Giỏ hàng">
+        <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+        <span id="cart-badge" class="absolute -top-2 -right-2 bg-gold text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- =============== HERO =============== -->
+<section class="relative h-screen min-h-[600px] -mt-[84px] overflow-hidden bg-charcoal">
+  <img src="https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=2000&q=80" alt="Chai nước hoa thủy tinh dưới ánh nắng" class="hero-zoom absolute inset-0 w-full h-full object-cover opacity-80" data-fallback>
+  <div class="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-charcoal/20 to-charcoal/40"></div>
+  <div class="relative h-full max-w-[1400px] mx-auto px-6 lg:px-10 flex flex-col justify-end pb-24 lg:pb-32 text-ivory">
+    <p class="text-[11px] tracking-[.45em] uppercase text-champagne mb-6 reveal">Maison de Parfum · Grasse, Pháp</p>
+    <h1 class="font-serif font-light text-5xl sm:text-7xl lg:text-8xl leading-[1.02] max-w-4xl reveal delay-1">
+      Mùi hương là <em class="text-champagne">ký ức</em><br>không cần lời nói
+    </h1>
+    <p class="mt-8 max-w-lg text-sm lg:text-base font-light leading-relaxed text-ivory/80 reveal delay-2">
+      Mỗi chai nước hoa là một bài thơ được viết bằng hoa nhài buổi sớm, gỗ đàn hương ấm và hổ phách của ánh hoàng hôn.
+    </p>
+    <div class="mt-10 reveal delay-3">
+      <a href="#collection" class="btn-gold inline-flex items-center gap-3 px-9 py-4">Khám phá Bộ Sưu Tập <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+    </div>
+  </div>
+  <div class="absolute bottom-6 left-1/2 -translate-x-1/2 text-ivory/60 animate-bounce"><i data-lucide="chevron-down" class="w-5 h-5"></i></div>
+</section>
+
+<!-- =============== MARQUEE =============== -->
+<section class="bg-charcoal text-ivory py-5 overflow-hidden border-y border-gold/30" aria-label="Giá trị cốt lõi">
+  <div class="marquee font-serif italic text-lg lg:text-2xl tracking-wide">
+    <div class="flex shrink-0 items-center gap-10 pr-10">
+      <span>100% Tinh Dầu Tự Nhiên</span><span class="text-gold">•</span>
+      <span>Lưu Hương Trên 12 Giờ</span><span class="text-gold">•</span>
+      <span>Chế Tác Thủ Công Tại Grasse</span><span class="text-gold">•</span>
+      <span>Miễn Phí Vận Chuyển Toàn Quốc</span><span class="text-gold">•</span>
+    </div>
+    <div class="flex shrink-0 items-center gap-10 pr-10" aria-hidden="true">
+      <span>100% Tinh Dầu Tự Nhiên</span><span class="text-gold">•</span>
+      <span>Lưu Hương Trên 12 Giờ</span><span class="text-gold">•</span>
+      <span>Chế Tác Thủ Công Tại Grasse</span><span class="text-gold">•</span>
+      <span>Miễn Phí Vận Chuyển Toàn Quốc</span><span class="text-gold">•</span>
+    </div>
+  </div>
+</section>
+
+<!-- =============== COLLECTION =============== -->
+<section id="collection" class="max-w-[1400px] mx-auto px-5 lg:px-10 py-24 lg:py-32">
+  <div class="text-center mb-14">
+    <p class="text-[11px] tracking-[.45em] uppercase text-gold mb-4 reveal">Bộ sưu tập</p>
+    <h2 class="font-serif text-4xl lg:text-6xl font-light reveal delay-1">Những tác phẩm <em>mùi hương</em></h2>
+    <div class="gold-line mx-auto mt-6 reveal delay-2"></div>
+  </div>
+
+  <div id="tabs" class="flex flex-wrap justify-center gap-x-8 gap-y-3 mb-14 reveal">
+    <button class="tab-btn active" data-filter="all">Tất cả</button>
+    <button class="tab-btn" data-filter="nam">Nước hoa Nam</button>
+    <button class="tab-btn" data-filter="nu">Nước hoa Nữ</button>
+    <button class="tab-btn" data-filter="unisex">Unisex</button>
+    <button class="tab-btn" data-filter="best">Bán chạy nhất</button>
+  </div>
+
+  <div id="grid" class="grid grid-cols-2 lg:grid-cols-4 gap-x-4 lg:gap-x-8 gap-y-12"></div>
+</section>
+
+<!-- =============== SCENT FINDER =============== -->
+<section id="finder" class="bg-charcoal text-ivory py-24 lg:py-32 relative overflow-hidden">
+  <div class="absolute -top-40 -right-40 w-[500px] h-[500px] rounded-full bg-gold/10 blur-3xl"></div>
+  <div class="relative max-w-4xl mx-auto px-6 text-center">
+    <p class="text-[11px] tracking-[.45em] uppercase text-champagne mb-4">Scent Finder</p>
+    <h2 class="font-serif text-4xl lg:text-6xl font-light">Tìm mùi hương <em>của riêng bạn</em></h2>
+    <p class="mt-5 text-ivory/60 text-sm font-light">Ba câu hỏi ngắn — một mùi hương dành riêng cho bạn.</p>
+
+    <!-- progress -->
+    <div class="flex items-center justify-center gap-3 mt-10" id="quiz-progress">
+      <span class="h-px w-16 bg-gold"></span><span class="h-px w-16 bg-ivory/20"></span><span class="h-px w-16 bg-ivory/20"></span>
+    </div>
+
+    <div id="quiz-body" class="mt-12 min-h-[340px]"></div>
+  </div>
+</section>
+
+<!-- =============== BRAND STORY =============== -->
+<section id="story" class="max-w-[1400px] mx-auto px-5 lg:px-10 py-24 lg:py-36">
+  <div class="grid lg:grid-cols-12 gap-10 lg:gap-6 items-center">
+    <div class="lg:col-span-5 relative reveal scale">
+      <div class="aspect-[3/4] overflow-hidden">
+        <img src="https://images.unsplash.com/photo-1523293182086-7651a899d37f?auto=format&fit=crop&w=1000&q=80" alt="Nghệ thuật điều chế nước hoa" class="w-full h-full object-cover" data-fallback>
+      </div>
+      <div class="hidden lg:block absolute -bottom-10 -right-16 w-52 aspect-square overflow-hidden border-8 border-cream">
+        <img src="https://images.unsplash.com/photo-1615634260167-c8cdede054de?auto=format&fit=crop&w=600&q=80" alt="Nguyên liệu tự nhiên" class="w-full h-full object-cover" data-fallback>
+      </div>
+    </div>
+    <div class="lg:col-span-6 lg:col-start-7 lg:pl-10">
+      <p class="text-[11px] tracking-[.45em] uppercase text-gold mb-5 reveal">Câu chuyện thương hiệu</p>
+      <h2 class="font-serif text-4xl lg:text-6xl font-light leading-tight reveal delay-1">Nghệ thuật của<br><em>sự kiên nhẫn</em></h2>
+      <div class="gold-line my-8 reveal delay-2"></div>
+      <p class="text-neutral-600 font-light leading-loose reveal delay-2">
+        Năm 2012, giữa những cánh đồng nhài và hoa hồng tháng Năm tại Grasse, nhà điều chế mùi hương Élise Marchand bắt đầu một giấc mơ: tạo ra những thứ nước hoa không phô trương, nhưng ở lại trong ký ức người đối diện lâu hơn bất kỳ lời nói nào.
+      </p>
+      <p class="text-neutral-600 font-light leading-loose mt-5 reveal delay-3">
+        Mỗi công thức của AURA &amp; ESSENCE được ủ tối thiểu 90 ngày, pha chế thủ công từ tinh dầu thu hoạch đúng mùa. Chúng tôi tin rằng sự xa xỉ thật sự là thời gian, là sự tinh tế, và là những điều không cần phải gọi tên.
+      </p>
+      <div id="about" class="grid grid-cols-3 gap-6 mt-12 pt-10 border-t border-neutral-300 reveal">
+        <div><p class="font-serif text-4xl text-gold">90</p><p class="text-xs text-neutral-500 mt-1 tracking-wide">ngày ủ hương</p></div>
+        <div><p class="font-serif text-4xl text-gold">12h+</p><p class="text-xs text-neutral-500 mt-1 tracking-wide">lưu hương</p></div>
+        <div><p class="font-serif text-4xl text-gold">100%</p><p class="text-xs text-neutral-500 mt-1 tracking-wide">tinh dầu tự nhiên</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============== REVIEWS =============== -->
+<section class="bg-[#F1ECE4] py-24 lg:py-28">
+  <div class="max-w-[1400px] mx-auto px-5 lg:px-10">
+    <div class="flex items-end justify-between mb-12">
+      <div>
+        <p class="text-[11px] tracking-[.45em] uppercase text-gold mb-4">Lời yêu thương</p>
+        <h2 class="font-serif text-4xl lg:text-5xl font-light">Khách hàng <em>nói gì</em></h2>
+      </div>
+      <div class="flex gap-3">
+        <button id="rev-prev" class="w-11 h-11 border border-ink/30 hover:bg-ink hover:text-ivory transition flex items-center justify-center" aria-label="Trước"><i data-lucide="arrow-left" class="w-4 h-4"></i></button>
+        <button id="rev-next" class="w-11 h-11 border border-ink/30 hover:bg-ink hover:text-ivory transition flex items-center justify-center" aria-label="Sau"><i data-lucide="arrow-right" class="w-4 h-4"></i></button>
+      </div>
+    </div>
+    <div id="reviews" class="flex gap-6 overflow-x-auto snap-x snap-mandatory no-scrollbar pb-2"></div>
+  </div>
+
+  <!-- Instagram feed -->
+  <div class="max-w-[1400px] mx-auto px-5 lg:px-10 mt-24">
+    <p class="text-center text-[11px] tracking-[.45em] uppercase text-gold mb-8">@auraessence.parfum</p>
+    <div id="insta" class="grid grid-cols-3 lg:grid-cols-6 gap-2"></div>
+  </div>
+</section>
+
+</main>
+
+<!-- =============== FOOTER =============== -->
+<footer class="bg-charcoal text-ivory pt-24 pb-10">
+  <div class="max-w-[1400px] mx-auto px-6 lg:px-10">
+    <div class="grid lg:grid-cols-2 gap-14 pb-16 border-b border-ivory/10">
+      <div>
+        <h3 class="font-serif text-4xl lg:text-5xl font-light leading-tight">Gia nhập <em class="text-champagne">Cercle Privé</em></h3>
+        <p class="text-ivory/60 text-sm font-light mt-4 max-w-md">Đăng ký nhận bản tin để được tặng voucher 10% cho đơn hàng đầu tiên và là người đầu tiên biết về các phiên bản giới hạn.</p>
+      </div>
+      <form id="newsletter" class="self-end">
+        <div class="flex border-b border-gold/60">
+          <input type="email" required placeholder="Địa chỉ email của bạn" class="flex-1 bg-transparent py-4 text-sm placeholder:text-ivory/40">
+          <button class="text-xs tracking-[.2em] uppercase text-champagne hover:text-white transition px-2">Đăng ký</button>
+        </div>
+        <p id="news-msg" class="text-xs text-champagne mt-3 h-4"></p>
+      </form>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 py-16 text-sm font-light text-ivory/70">
+      <div>
+        <span class="block font-serif text-2xl tracking-[.35em] text-ivory">AURA</span>
+        <span class="block font-serif italic text-gold text-sm tracking-[.5em] mt-1">&amp; essence</span>
+        <p class="mt-5 leading-relaxed">Nước hoa niche chế tác thủ công, mang hơi thở Grasse đến với bạn.</p>
+      </div>
+      <div>
+        <h4 class="text-ivory text-xs tracking-[.25em] uppercase mb-5">Chính sách</h4>
+        <ul class="space-y-3"><li><a href="#" class="hover:text-gold transition">Vận chuyển &amp; đổi trả</a></li><li><a href="#" class="hover:text-gold transition">Chính sách bảo mật</a></li><li><a href="#" class="hover:text-gold transition">Điều khoản sử dụng</a></li><li><a href="#" class="hover:text-gold transition">Cam kết chính hãng</a></li></ul>
+      </div>
+      <div>
+        <h4 class="text-ivory text-xs tracking-[.25em] uppercase mb-5">Liên hệ</h4>
+        <ul class="space-y-3"><li>12 Đồng Khởi, Quận 1, TP.HCM</li><li>+84 28 3822 0000</li><li>concierge@auraessence.vn</li><li>09:00 – 21:00 hằng ngày</li></ul>
+      </div>
+      <div>
+        <h4 class="text-ivory text-xs tracking-[.25em] uppercase mb-5">Kết nối</h4>
+        <div class="flex gap-3">
+          <a href="#" aria-label="Instagram" class="w-10 h-10 border border-ivory/20 hover:border-gold hover:text-gold transition flex items-center justify-center"><i data-lucide="instagram" class="w-4 h-4"></i></a>
+          <a href="#" aria-label="Facebook" class="w-10 h-10 border border-ivory/20 hover:border-gold hover:text-gold transition flex items-center justify-center"><i data-lucide="facebook" class="w-4 h-4"></i></a>
+          <a href="#" aria-label="YouTube" class="w-10 h-10 border border-ivory/20 hover:border-gold hover:text-gold transition flex items-center justify-center"><i data-lucide="youtube" class="w-4 h-4"></i></a>
+        </div>
+      </div>
+    </div>
+    <p class="text-center text-xs text-ivory/40 tracking-wider pt-8 border-t border-ivory/10">© 2026 AURA &amp; ESSENCE. Mọi quyền được bảo lưu. Website mẫu cho mục đích minh họa.</p>
+  </div>
+</footer>
+
+<!-- =============== OVERLAY (shared) =============== -->
+<div id="overlay" class="overlay"></div>
+
+<!-- =============== CART =============== -->
+<aside id="cart-panel" class="fixed top-0 right-0 bottom-0 w-full max-w-md bg-cream z-[80] flex flex-col shadow-2xl" aria-label="Giỏ hàng">
+  <div class="flex items-center justify-between px-7 py-6 border-b border-neutral-200">
+    <h3 class="font-serif text-3xl">Giỏ hàng</h3>
+    <button id="cart-close" aria-label="Đóng"><i data-lucide="x" class="w-5 h-5"></i></button>
+  </div>
+  <div class="px-7 py-5 border-b border-neutral-200 bg-[#F4EFE7]">
+    <p id="ship-msg" class="text-xs tracking-wide"></p>
+    <div class="h-1 bg-neutral-300 mt-3"><div id="ship-bar" class="h-full bg-gold transition-all duration-700" style="width:0%"></div></div>
+  </div>
+  <div id="cart-items" class="flex-1 overflow-y-auto px-7 py-4"></div>
+  <div class="px-7 py-6 border-t border-neutral-200 bg-cream">
+    <div class="flex justify-between items-baseline mb-1"><span class="text-xs tracking-[.2em] uppercase text-neutral-500">Tạm tính</span><span id="cart-total" class="font-serif text-3xl">0₫</span></div>
+    <p class="text-xs text-neutral-500 mb-5">Thuế &amp; phí vận chuyển được tính khi thanh toán.</p>
+    <button id="checkout-btn" class="btn-gold w-full py-4">Thanh toán</button>
+  </div>
+</aside>
+
+<!-- =============== QUICK VIEW MODAL =============== -->
+<div id="qv-modal" class="modal fixed inset-0 z-[90] flex items-center justify-center p-3 sm:p-6" role="dialog" aria-modal="true">
+  <div class="absolute inset-0 bg-charcoal/70 backdrop-blur-sm" data-close-modal></div>
+  <div class="modal-box relative bg-cream w-full max-w-5xl max-h-[92vh] overflow-y-auto grid md:grid-cols-2">
+    <button class="absolute top-4 right-4 z-10 w-10 h-10 bg-cream/90 flex items-center justify-center" data-close-modal aria-label="Đóng"><i data-lucide="x" class="w-5 h-5"></i></button>
+    <div class="bg-[#EFE9DF] md:min-h-[600px]"><img id="qv-img" src="" alt="" class="w-full h-full object-cover" data-fallback></div>
+    <div class="p-7 lg:p-12">
+      <p id="qv-meta" class="text-[11px] tracking-[.35em] uppercase text-gold"></p>
+      <h3 id="qv-name" class="font-serif text-4xl lg:text-5xl font-light mt-2"></h3>
+      <p id="qv-desc" class="text-sm font-light leading-loose text-neutral-600 mt-5"></p>
+
+      <h4 class="text-[11px] tracking-[.3em] uppercase mt-8 mb-4">Kim tự tháp hương</h4>
+      <div class="flex items-center gap-6">
+        <svg viewBox="0 0 200 180" class="w-32 shrink-0" aria-hidden="true">
+          <polygon points="100,10 130.9,65 69.1,65" fill="#C5A059" fill-opacity=".45" stroke="#FAF8F5" stroke-width="3"/>
+          <polygon points="69.1,65 130.9,65 160.75,118 39.25,118" fill="#C5A059" fill-opacity=".7" stroke="#FAF8F5" stroke-width="3"/>
+          <polygon points="39.25,118 160.75,118 190,170 10,170" fill="#C5A059" stroke="#FAF8F5" stroke-width="3"/>
+        </svg>
+        <div id="qv-pyramid" class="space-y-4 text-sm flex-1"></div>
+      </div>
+
+      <h4 class="text-[11px] tracking-[.3em] uppercase mt-8 mb-3">Dung tích</h4>
+      <div id="qv-sizes" class="flex gap-3"></div>
+      <div class="flex items-center justify-between mt-8">
+        <p id="qv-price" class="font-serif text-4xl"></p>
+      </div>
+      <button id="qv-add" class="btn-gold w-full py-4 mt-5">Thêm vào giỏ hàng</button>
+      <p class="text-xs text-neutral-500 mt-4 flex items-center gap-2"><i data-lucide="truck" class="w-4 h-4"></i> Giao hàng miễn phí toàn quốc cho đơn từ 2.000.000₫</p>
+    </div>
+  </div>
+</div>
+
+<!-- =============== ORDER SUCCESS MODAL =============== -->
+<div id="ok-modal" class="modal fixed inset-0 z-[95] flex items-center justify-center p-6">
+  <div class="absolute inset-0 bg-charcoal/70 backdrop-blur-sm" data-close-modal></div>
+  <div class="modal-box relative bg-cream max-w-md w-full p-10 text-center">
+    <div class="w-16 h-16 rounded-full border border-gold mx-auto flex items-center justify-center text-gold"><i data-lucide="check" class="w-7 h-7"></i></div>
+    <h3 class="font-serif text-4xl mt-6">Đặt hàng thành công</h3>
+    <p class="text-sm font-light text-neutral-600 leading-relaxed mt-4">Cảm ơn bạn đã tin chọn AURA &amp; ESSENCE. Mã đơn hàng <strong id="ok-code" class="font-medium text-ink"></strong>. Chúng tôi sẽ liên hệ xác nhận trong vòng 30 phút.</p>
+    <button class="btn-gold px-10 py-3.5 mt-8" data-close-modal>Tiếp tục khám phá</button>
+  </div>
+</div>
+
+<!-- Toast -->
+<div id="toast" class="toast fixed bottom-8 left-1/2 z-[100] bg-charcoal text-ivory text-xs tracking-wider px-6 py-3 flex items-center gap-3">
+  <i data-lucide="check-circle" class="w-4 h-4 text-champagne"></i><span id="toast-msg"></span>
+</div>
+
+<script>
+/* ==========================================================
+   AURA & ESSENCE — Logic chính (Vanilla JS ES6+)
+   ========================================================== */
+
+/* ---------- 1. DỮ LIỆU SẢN PHẨM ---------- */
+// Ảnh Unsplash; nếu ảnh lỗi sẽ tự thay bằng placeholder (xem handleImgError)
+const U = (id, w = 900) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=80`;
+const IMG = {
+  p1: 'photo-1541643600914-78b084683601',
+  p2: 'photo-1594035910387-fea47794261f',
+  p3: 'photo-1523293182086-7651a899d37f',
+  p4: 'photo-1592945403244-b3fbafd7f539',
+  p5: 'photo-1615634260167-c8cdede054de',
+  p6: 'photo-1588405748880-12d1d2a59d75',
+  p7: 'photo-1557170334-a9632e77c6e4',
+  p8: 'photo-1595425970377-c9703cf48b6d',
+  p9: 'photo-1590736969955-71cc94801759',
+  p10: 'photo-1563170351-be82bc888aa4',
+  flower: 'photo-1490750967868-88aa4486c946',
+  wood: 'photo-1504198453319-5ce911bafcde',
+  citrus: 'photo-1557800636-894a64c1696f',
+  rose: 'photo-1518895949257-7621c3c786d7',
+  spice: 'photo-1532336414038-cf19250c5757'
+};
+
+const PRODUCTS = [
+  {
+    id: 1, name: 'Nuit de Santal', gender: 'unisex', conc: 'Extrait de Parfum', best: true,
+    sizes: { '50ml': 3200000, '100ml': 4800000 },
+    img: U(IMG.p1), img2: U(IMG.wood),
+    desc: 'Một đêm đàn hương ấm áp phủ lớp nhung của hoa diên vĩ. Mùi hương trầm lắng, bí ẩn dành cho những ai thích ở lại trong bóng tối dịu dàng.',
+    notes: { top: ['Bạch đậu khấu', 'Hồng tiêu'], mid: ['Hoa diên vĩ', 'Hoa violet'], base: ['Gỗ đàn hương', 'Hổ phách'] },
+    tags: { occasion: ['evening', 'date'], family: ['wood'], style: ['mystery', 'elegant'] }
+  },
+  {
+    id: 2, name: 'Rose Éternelle', gender: 'nu', conc: 'Eau de Parfum', best: true,
+    sizes: { '50ml': 2600000, '100ml': 3900000 },
+    img: U(IMG.p2), img2: U(IMG.rose),
+    desc: 'Hồng Bulgaria hái lúc bình minh, quyện cùng mẫu đơn và chút vải thiều ngọt mát. Một đóa hồng hiện đại, không hề cổ điển.',
+    notes: { top: ['Vải thiều', 'Cam bergamot'], mid: ['Hồng Bulgaria', 'Mẫu đơn'], base: ['Xạ hương trắng', 'Patchouli'] },
+    tags: { occasion: ['date', 'daily'], family: ['floral'], style: ['elegant', 'seduce'] }
+  },
+  {
+    id: 3, name: 'Vétiver Noir', gender: 'nam', conc: 'Eau de Parfum', best: false,
+    sizes: { '50ml': 2400000, '100ml': 3500000 },
+    img: U(IMG.p3), img2: U(IMG.spice),
+    desc: 'Vetiver Haiti đậm chất đất ẩm sau mưa, điểm xuyết gừng cay và da thuộc. Phong thái quý ông lặng lẽ nhưng đầy quyền uy.',
+    notes: { top: ['Bưởi', 'Gừng'], mid: ['Vetiver Haiti', 'Tuyết tùng'], base: ['Da thuộc', 'Rêu sồi'] },
+    tags: { occasion: ['office', 'daily'], family: ['wood'], style: ['elegant', 'mystery'] }
+  },
+  {
+    id: 4, name: 'Ambre Doré', gender: 'unisex', conc: 'Eau de Parfum', best: true,
+    sizes: { '50ml': 2800000, '100ml': 4200000 },
+    img: U(IMG.p4), img2: U(IMG.flower),
+    desc: 'Hổ phách vàng óng hòa vani Madagascar và đậu tonka, như ánh hoàng hôn rót vào làn da. Ngọt ngào, ấm áp và đầy quyến rũ.',
+    notes: { top: ['Quýt', 'Nhục đậu khấu'], mid: ['Hoa cam', 'Vani'], base: ['Hổ phách', 'Đậu tonka'] },
+    tags: { occasion: ['evening', 'date'], family: ['sweet'], style: ['seduce', 'mystery'] }
+  },
+  {
+    id: 5, name: 'Citrus Riviera', gender: 'unisex', conc: 'Eau de Parfum', best: false,
+    sizes: { '50ml': 2100000, '100ml': 3200000 },
+    img: U(IMG.p5), img2: U(IMG.citrus),
+    desc: 'Chanh vàng Sicily và neroli bừng sáng như một buổi sáng bên bờ Riviera. Tươi mát, thanh thoát, mang theo gió biển và nắng.',
+    notes: { top: ['Chanh vàng Sicily', 'Cam đắng'], mid: ['Neroli', 'Trà xanh'], base: ['Xạ hương', 'Gỗ tuyết tùng'] },
+    tags: { occasion: ['daily', 'office'], family: ['fresh'], style: ['free', 'elegant'] }
+  },
+  {
+    id: 6, name: 'Jasmin de Grasse', gender: 'nu', conc: 'Extrait de Parfum', best: false,
+    sizes: { '50ml': 3400000, '100ml': 5100000 },
+    img: U(IMG.p6), img2: U(IMG.flower),
+    desc: 'Nhài Grasse thu hoạch thủ công lúc rạng sáng, đậm đặc và nữ tính. Phiên bản Extrait kéo dài hương nhài tinh khiết suốt cả ngày.',
+    notes: { top: ['Lê', 'Cam bergamot'], mid: ['Nhài Grasse', 'Huệ tây'], base: ['Xạ hương', 'Gỗ đàn hương'] },
+    tags: { occasion: ['date', 'evening'], family: ['floral'], style: ['elegant', 'seduce'] }
+  },
+  {
+    id: 7, name: 'Oud Impérial', gender: 'nam', conc: 'Extrait de Parfum', best: true,
+    sizes: { '50ml': 4200000, '100ml': 6500000 },
+    img: U(IMG.p7), img2: U(IMG.spice),
+    desc: 'Trầm hương quý hiếm hòa nghệ tây và hoa hồng, một bản giao hưởng phương Đông được chế tác theo phong cách Pháp đương đại.',
+    notes: { top: ['Nghệ tây', 'Hồ tiêu hồng'], mid: ['Trầm hương', 'Hoa hồng'], base: ['Hổ phách', 'Gỗ gaiac'] },
+    tags: { occasion: ['evening'], family: ['wood', 'sweet'], style: ['mystery', 'seduce'] }
+  },
+  {
+    id: 8, name: 'Figue Matinale', gender: 'nu', conc: 'Eau de Parfum', best: false,
+    sizes: { '50ml': 2300000, '100ml': 3400000 },
+    img: U(IMG.p8), img2: U(IMG.citrus),
+    desc: 'Lá sung xanh mướt, quả sung mọng và chút sữa dừa. Một buổi sáng vườn Địa Trung Hải, nhẹ nhàng và đầy tự do.',
+    notes: { top: ['Lá sung', 'Cam'], mid: ['Quả sung', 'Dừa'], base: ['Gỗ tuyết tùng', 'Xạ hương'] },
+    tags: { occasion: ['daily', 'date'], family: ['fresh'], style: ['free'] }
+  }
+];
+
+/* ---------- 2. TIỆN ÍCH ---------- */
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const fmt = n => n.toLocaleString('vi-VN') + '₫';
+const FREESHIP = 2000000;
+const GENDER_LABEL = { nam: 'Nước hoa Nam', nu: 'Nước hoa Nữ', unisex: 'Unisex' };
+const byId = id => PRODUCTS.find(p => p.id === id);
+const minPrice = p => Math.min(...Object.values(p.sizes));
+
+// Ảnh dự phòng nếu link Unsplash không tải được (SVG nền kem + chai nước hoa)
+const FALLBACK = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500"><rect width="400" height="500" fill="#EFE9DF"/><g fill="none" stroke="#C5A059" stroke-width="2"><rect x="140" y="200" width="120" height="170" rx="8"/><rect x="175" y="150" width="50" height="50"/><rect x="165" y="125" width="70" height="25"/></g></svg>`);
+function handleImgError(img) { if (img.src !== FALLBACK) img.src = FALLBACK; }
+// Gán sự kiện lỗi cho mọi ảnh (kể cả ảnh tạo động)
+document.addEventListener('error', e => { if (e.target.tagName === 'IMG') handleImgError(e.target); }, true);
+
+function toast(msg) {
+  $('#toast-msg').textContent = msg;
+  const t = $('#toast'); t.classList.add('show');
+  clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 2400);
+}
+const refreshIcons = () => window.lucide && lucide.createIcons();
+
+/* ---------- 3. HEADER: thu gọn khi cuộn ---------- */
+const header = $('#header');
+addEventListener('scroll', () => header.classList.toggle('shrink', scrollY > 60), { passive: true });
+
+/* ---------- 4. OVERLAY / PANEL ĐIỀU KHIỂN ---------- */
+const overlay = $('#overlay');
+function openPanel(el) { closeAll(); el.classList.add('open'); overlay.classList.add('open'); document.body.classList.add('lock'); }
+function closeAll() {
+  ['#cart-panel', '#search-panel', '#mobile-menu'].forEach(s => $(s).classList.remove('open'));
+  overlay.classList.remove('open');
+  if (!$('.modal.open')) document.body.classList.remove('lock');
+}
+overlay.addEventListener('click', closeAll);
+$('#cart-open').onclick = () => openPanel($('#cart-panel'));
+$('#cart-close').onclick = closeAll;
+$('#menu-open').onclick = () => openPanel($('#mobile-menu'));
+$('#menu-close').onclick = closeAll;
+$$('.m-link').forEach(a => a.addEventListener('click', closeAll));
+$('#search-open').onclick = () => { openPanel($('#search-panel')); setTimeout(() => $('#search-input').focus(), 400); renderSearch(''); };
+$('#search-close').onclick = closeAll;
+$('#account-btn').onclick = () => toast('Tính năng tài khoản sẽ sớm ra mắt');
+addEventListener('keydown', e => { if (e.key === 'Escape') { closeAll(); closeModals(); } });
+
+/* ---------- 5. TÌM KIẾM ---------- */
+function renderSearch(q) {
+  q = q.trim().toLowerCase();
+  const list = !q ? PRODUCTS.slice(0, 4) : PRODUCTS.filter(p =>
+    (p.name + ' ' + p.conc + ' ' + Object.values(p.notes).flat().join(' ')).toLowerCase().includes(q));
+  $('#search-results').innerHTML = list.length ? list.map(p => `
+    <button class="flex items-center gap-4 p-3 border border-neutral-200 hover:border-gold transition text-left" data-open="${p.id}">
+      <img src="${p.img}" alt="" class="w-16 h-20 object-cover" data-fallback>
+      <span><span class="block font-serif text-xl">${p.name}</span><span class="text-xs text-neutral-500">${p.conc} · từ ${fmt(minPrice(p))}</span></span>
+    </button>`).join('') : '<p class="text-sm text-neutral-500 col-span-2">Không tìm thấy mùi hương phù hợp.</p>';
+}
+$('#search-input').addEventListener('input', e => renderSearch(e.target.value));
+$('#search-results').addEventListener('click', e => {
+  const b = e.target.closest('[data-open]'); if (b) { closeAll(); openQuickView(+b.dataset.open); }
+});
+
+/* ---------- 6. LƯỚI SẢN PHẨM + BỘ LỌC TABS ---------- */
+let currentFilter = 'all';
+function productCard(p) {
+  return `
+  <article class="product-card group">
+    <div class="relative aspect-[3/4] overflow-hidden bg-[#EFE9DF] cursor-pointer" data-open="${p.id}">
+      <img src="${p.img}" alt="${p.name}" loading="lazy" class="card-img absolute inset-0 w-full h-full object-cover" data-fallback>
+      <img src="${p.img2}" alt="${p.name} – nguyên liệu" loading="lazy" class="card-img img-b absolute inset-0 w-full h-full object-cover" data-fallback>
+      ${p.best ? '<span class="absolute top-3 left-3 bg-charcoal text-champagne text-[10px] tracking-[.2em] uppercase px-3 py-1.5">Bán chạy</span>' : ''}
+      <button class="quick-add absolute bottom-0 inset-x-0 bg-charcoal/90 backdrop-blur text-ivory text-[11px] tracking-[.2em] uppercase py-4 hover:bg-gold transition-colors" data-quick="${p.id}">Thêm nhanh vào giỏ</button>
+    </div>
+    <div class="pt-5 text-center cursor-pointer" data-open="${p.id}">
+      <p class="text-[10px] tracking-[.3em] uppercase text-gold">${GENDER_LABEL[p.gender]}</p>
+      <h3 class="font-serif text-2xl mt-1">${p.name}</h3>
+      <p class="text-xs text-neutral-500 mt-1">${p.conc} · ${Object.keys(p.sizes).join(' / ')}</p>
+      <p class="mt-2 text-sm font-medium">${fmt(minPrice(p))}</p>
+    </div>
+  </article>`;
+}
+function renderGrid() {
+  const list = PRODUCTS.filter(p => currentFilter === 'all' ? true : currentFilter === 'best' ? p.best : p.gender === currentFilter);
+  $('#grid').innerHTML = list.map(productCard).join('');
+}
+$('#tabs').addEventListener('click', e => {
+  const b = e.target.closest('.tab-btn'); if (!b) return;
+  $$('.tab-btn').forEach(t => t.classList.remove('active')); b.classList.add('active');
+  currentFilter = b.dataset.filter;
+  const g = $('#grid'); g.classList.add('fading');         // hiệu ứng mờ → đổi nội dung → hiện lại
+  setTimeout(() => { renderGrid(); g.classList.remove('fading'); }, 350);
+});
+$('#grid').addEventListener('click', e => {
+  const q = e.target.closest('[data-quick]');
+  if (q) { e.stopPropagation(); addToCart(+q.dataset.quick, Object.keys(byId(+q.dataset.quick).sizes)[0]); return; }
+  const o = e.target.closest('[data-open]'); if (o) openQuickView(+o.dataset.open);
+});
+
+/* ---------- 7. QUICK VIEW MODAL ---------- */
+let qv = { id: null, size: null };
+function openQuickView(id) {
+  const p = byId(id); qv.id = id; qv.size = Object.keys(p.sizes)[0];
+  $('#qv-img').src = p.img;
+  $('#qv-meta').textContent = `${GENDER_LABEL[p.gender]} · ${p.conc}`;
+  $('#qv-name').textContent = p.name;
+  $('#qv-desc').textContent = p.desc;
+  const rows = [['Hương đầu', p.notes.top], ['Hương giữa', p.notes.mid], ['Hương cuối', p.notes.base]];
+  $('#qv-pyramid').innerHTML = rows.map(([t, n]) => `<div><p class="text-[10px] tracking-[.25em] uppercase text-gold">${t}</p><p class="font-light">${n.join(' · ')}</p></div>`).join('');
+  renderQVSizes(); openModal($('#qv-modal'));
+}
+function renderQVSizes() {
+  const p = byId(qv.id);
+  $('#qv-sizes').innerHTML = Object.entries(p.sizes).map(([s]) =>
+    `<button class="size-btn px-6 py-2.5 text-xs tracking-widest ${s === qv.size ? 'active' : ''}" data-size="${s}">${s}</button>`).join('');
+  $('#qv-price').textContent = fmt(p.sizes[qv.size]);
+}
+$('#qv-sizes').addEventListener('click', e => { const b = e.target.closest('[data-size]'); if (b) { qv.size = b.dataset.size; renderQVSizes(); } });
+$('#qv-add').onclick = () => { addToCart(qv.id, qv.size); closeModals(); setTimeout(() => openPanel($('#cart-panel')), 250); };
+
+function openModal(m) { m.classList.add('open'); document.body.classList.add('lock'); }
+function closeModals() { $$('.modal').forEach(m => m.classList.remove('open')); if (!$('.overlay.open')) document.body.classList.remove('lock'); }
+$$('[data-close-modal]').forEach(el => el.addEventListener('click', closeModals));
+
+/* ---------- 8. GIỎ HÀNG (lưu localStorage) ---------- */
+let cart = [];
+try { cart = JSON.parse(localStorage.getItem('aura_cart')) || []; } catch (e) { cart = []; }
+const saveCart = () => { try { localStorage.setItem('aura_cart', JSON.stringify(cart)); } catch (e) {} };
+
+function addToCart(id, size) {
+  const found = cart.find(i => i.id === id && i.size === size);
+  found ? found.qty++ : cart.push({ id, size, qty: 1 });
+  saveCart(); renderCart(); toast(`Đã thêm ${byId(id).name} (${size}) vào giỏ`);
+  const b = $('#cart-badge'); b.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.6)' }, { transform: 'scale(1)' }], { duration: 400 });
+}
+function changeQty(idx, d) { cart[idx].qty += d; if (cart[idx].qty <= 0) cart.splice(idx, 1); saveCart(); renderCart(); }
+function removeItem(idx) { cart.splice(idx, 1); saveCart(); renderCart(); }
+const cartTotal = () => cart.reduce((s, i) => s + byId(i.id).sizes[i.size] * i.qty, 0);
+
+function renderCart() {
+  const count = cart.reduce((s, i) => s + i.qty, 0), total = cartTotal();
+  $('#cart-badge').textContent = count;
+  $('#cart-total').textContent = fmt(total);
+  // Thanh tiến trình Freeship
+  const remain = FREESHIP - total;
+  $('#ship-bar').style.width = Math.min(100, total / FREESHIP * 100) + '%';
+  $('#ship-msg').innerHTML = count === 0 ? `Mua từ <strong>${fmt(FREESHIP)}</strong> để được miễn phí vận chuyển`
+    : remain > 0 ? `Mua thêm <strong class="text-gold">${fmt(remain)}</strong> để được Freeship`
+    : `<strong class="text-gold">Chúc mừng!</strong> Đơn hàng của bạn được miễn phí vận chuyển`;
+  $('#cart-items').innerHTML = cart.length ? cart.map((i, idx) => {
+    const p = byId(i.id);
+    return `<div class="flex gap-4 py-5 border-b border-neutral-200">
+      <img src="${p.img}" alt="${p.name}" class="w-20 h-24 object-cover" data-fallback>
+      <div class="flex-1 flex flex-col">
+        <div class="flex justify-between gap-2"><div><p class="font-serif text-xl leading-tight">${p.name}</p><p class="text-xs text-neutral-500 mt-1">${p.conc} · ${i.size}</p></div>
+          <button onclick="removeItem(${idx})" aria-label="Xóa" class="text-neutral-400 hover:text-ink h-fit"><i data-lucide="trash-2" class="w-4 h-4"></i></button></div>
+        <div class="flex justify-between items-center mt-auto">
+          <div class="flex items-center border border-neutral-300">
+            <button onclick="changeQty(${idx},-1)" class="w-8 h-8 hover:bg-neutral-200" aria-label="Giảm">−</button>
+            <span class="w-8 text-center text-sm">${i.qty}</span>
+            <button onclick="changeQty(${idx},1)" class="w-8 h-8 hover:bg-neutral-200" aria-label="Tăng">+</button></div>
+          <span class="text-sm font-medium">${fmt(p.sizes[i.size] * i.qty)}</span>
+        </div></div></div>`;
+  }).join('') : `<div class="h-full flex flex-col items-center justify-center text-center text-neutral-500 py-20">
+      <i data-lucide="shopping-bag" class="w-10 h-10 text-gold mb-4"></i><p class="font-serif text-2xl text-ink">Giỏ hàng đang trống</p><p class="text-xs mt-2">Hãy chọn một mùi hương cho riêng bạn.</p></div>`;
+  $('#checkout-btn').disabled = !cart.length;
+  $('#checkout-btn').style.opacity = cart.length ? 1 : .4;
+  refreshIcons();
+}
+$('#checkout-btn').onclick = () => {
+  if (!cart.length) return;
+  $('#ok-code').textContent = '#AE' + Math.floor(100000 + Math.random() * 900000);
+  cart = []; saveCart(); renderCart(); closeAll(); setTimeout(() => openModal($('#ok-modal')), 300);
+};
+
+/* ---------- 9. SCENT FINDER (QUIZ 3 BƯỚC) ---------- */
+const QUIZ = [
+  { key: 'occasion', q: 'Bạn muốn tỏa hương trong dịp nào?', opts: [
+    ['daily', 'Hằng ngày', 'sun'], ['office', 'Công sở', 'briefcase'], ['date', 'Hẹn hò', 'heart'], ['evening', 'Tiệc tối', 'moon']] },
+  { key: 'family', q: 'Nhóm hương nào làm bạn rung động?', opts: [
+    ['floral', 'Hương hoa', 'flower-2'], ['wood', 'Hương gỗ', 'trees'], ['fresh', 'Tươi mát', 'citrus'], ['sweet', 'Ngọt ấm', 'cookie']] },
+  { key: 'style', q: 'Phong cách cá nhân của bạn là…', opts: [
+    ['elegant', 'Thanh lịch', 'gem'], ['seduce', 'Quyến rũ', 'flame'], ['free', 'Tự do', 'feather'], ['mystery', 'Bí ẩn', 'eye']] }
+];
+let quizStep = 0, quizAnswers = {};
+function renderQuiz() {
+  const body = $('#quiz-body');
+  $$('#quiz-progress span').forEach((s, i) => s.className = 'h-px w-16 ' + (i <= quizStep ? 'bg-gold' : 'bg-ivory/20'));
+  if (quizStep >= QUIZ.length) return renderQuizResult();
+  const s = QUIZ[quizStep];
+  body.innerHTML = `<div class="quiz-step">
+    <p class="text-xs tracking-[.3em] uppercase text-champagne">Bước ${quizStep + 1} / 3</p>
+    <h3 class="font-serif text-3xl lg:text-4xl mt-3 mb-10">${s.q}</h3>
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      ${s.opts.map(([v, l, ic]) => `<button class="quiz-opt py-8 px-4 flex flex-col items-center gap-4" data-v="${v}"><i data-lucide="${ic}" class="w-7 h-7 text-champagne"></i><span class="text-sm tracking-wide">${l}</span></button>`).join('')}
+    </div>
+    ${quizStep > 0 ? '<button id="quiz-back" class="mt-8 text-xs tracking-widest uppercase text-ivory/50 hover:text-champagne transition">← Quay lại</button>' : ''}
+  </div>`;
+  refreshIcons();
+}
+function renderQuizResult() {
+  // Chấm điểm: mỗi tiêu chí khớp = +1 điểm; chọn sản phẩm có điểm cao nhất
+  const scored = PRODUCTS.map(p => ({
+    p, score: QUIZ.reduce((s, st) => s + (p.tags[st.key].includes(quizAnswers[st.key]) ? 1 : 0), 0) + (p.best ? .1 : 0)
+  })).sort((a, b) => b.score - a.score);
+  const p = scored[0].p, match = Math.min(99, Math.round(60 + scored[0].score * 13));
+  $('#quiz-body').innerHTML = `<div class="quiz-step grid md:grid-cols-2 gap-8 items-center text-left max-w-3xl mx-auto">
+    <div class="aspect-[4/5] overflow-hidden"><img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover" data-fallback></div>
+    <div>
+      <p class="text-xs tracking-[.3em] uppercase text-champagne">Phù hợp ${match}%</p>
+      <h3 class="font-serif text-4xl lg:text-5xl mt-2">${p.name}</h3>
+      <p class="text-xs text-ivory/50 mt-1">${p.conc} · ${GENDER_LABEL[p.gender]}</p>
+      <p class="text-sm font-light text-ivory/70 leading-relaxed mt-5">${p.desc}</p>
+      <p class="text-xs text-ivory/50 mt-4">Nốt hương: ${[...p.notes.top, ...p.notes.mid, ...p.notes.base].slice(0, 4).join(', ')}…</p>
+      <p class="font-serif text-3xl mt-5">${fmt(minPrice(p))}</p>
+      <div class="flex flex-wrap gap-3 mt-6">
+        <button id="quiz-buy" class="btn-gold px-8 py-3.5">Mua ngay</button>
+        <button id="quiz-view" class="btn-outline px-8 py-3.5 text-ivory">Xem chi tiết</button>
+      </div>
+      <button id="quiz-reset" class="mt-6 text-xs tracking-widest uppercase text-ivory/50 hover:text-champagne transition">↻ Làm lại</button>
+    </div></div>`;
+  $('#quiz-buy').onclick = () => { addToCart(p.id, Object.keys(p.sizes)[0]); openPanel($('#cart-panel')); };
+  $('#quiz-view').onclick = () => openQuickView(p.id);
+  $('#quiz-reset').onclick = () => { quizStep = 0; quizAnswers = {}; renderQuiz(); };
+}
+$('#quiz-body').addEventListener('click', e => {
+  const opt = e.target.closest('[data-v]');
+  if (opt) { quizAnswers[QUIZ[quizStep].key] = opt.dataset.v; quizStep++; renderQuiz(); }
+  if (e.target.closest('#quiz-back')) { quizStep--; renderQuiz(); }
+});
+
+/* ---------- 10. REVIEWS & INSTAGRAM ---------- */
+const REVIEWS = [
+  { n: 'Minh Anh', c: 'TP. Hồ Chí Minh', p: 'Rose Éternelle', t: 'Hương hồng rất tinh tế, không hề nồng hay "già". Mình dùng sáng ra khỏi nhà, chiều vẫn còn thoang thoảng trên áo. Đóng gói cũng đẹp như một món quà.', img: IMG.p2 },
+  { n: 'Quốc Bảo', c: 'Hà Nội', p: 'Oud Impérial', t: 'Trầm hương nhưng không nặng mùi. Khá nhiều người hỏi mình đang dùng nước hoa gì trong các buổi tiệc. Lưu hương thật sự trên 12 tiếng.', img: IMG.p7 },
+  { n: 'Thảo Vy', c: 'Đà Nẵng', p: 'Ambre Doré', t: 'Mùi hổ phách vani ấm áp, ngọt mà không ngấy. Dịch vụ tư vấn qua Scent Finder gợi ý chuẩn đến bất ngờ!', img: IMG.p4 },
+  { n: 'Gia Huy', c: 'TP. Hồ Chí Minh', p: 'Vétiver Noir', t: 'Phong cách quý ông, đi làm rất hợp. Lịch sự, gọn gàng, không lấn át ai nhưng để lại ấn tượng riêng.', img: IMG.p3 },
+  { n: 'Ngọc Lan', c: 'Cần Thơ', p: 'Jasmin de Grasse', t: 'Hoa nhài thật sự, không phải loại nhài hóa học. Mỗi lần xịt là như được trở về khu vườn của bà ngoại.', img: IMG.p6 }
+];
+$('#reviews').innerHTML = REVIEWS.map(r => `
+  <article class="snap-start shrink-0 w-[85%] sm:w-[48%] lg:w-[32%] bg-cream p-0 flex flex-col">
+    <div class="aspect-[16/10] overflow-hidden"><img src="${U(r.img, 800)}" alt="Ảnh thực tế ${r.p}" loading="lazy" class="w-full h-full object-cover" data-fallback></div>
+    <div class="p-7 flex-1 flex flex-col">
+      <div class="flex gap-1 text-gold mb-4">${'<i data-lucide="star" class="w-4 h-4 fill-current"></i>'.repeat(5)}</div>
+      <p class="font-serif text-xl leading-snug italic flex-1">“${r.t}”</p>
+      <div class="mt-6 pt-5 border-t border-neutral-200 flex justify-between text-xs"><span class="font-medium tracking-wide">${r.n} · ${r.c}</span><span class="text-gold">${r.p}</span></div>
+    </div>
+  </article>`).join('');
+$('#rev-prev').onclick = () => $('#reviews').scrollBy({ left: -380, behavior: 'smooth' });
+$('#rev-next').onclick = () => $('#reviews').scrollBy({ left: 380, behavior: 'smooth' });
+
+const INSTA = [IMG.p1, IMG.flower, IMG.p5, IMG.rose, IMG.p8, IMG.p9];
+$('#insta').innerHTML = INSTA.map(id => `
+  <a href="#" class="group relative aspect-square overflow-hidden block">
+    <img src="${U(id, 500)}" alt="Instagram AURA & ESSENCE" loading="lazy" class="w-full h-full object-cover transition duration-700 group-hover:scale-105" data-fallback>
+    <span class="absolute inset-0 bg-charcoal/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-ivory"><i data-lucide="instagram" class="w-6 h-6"></i></span>
+  </a>`).join('');
+
+/* ---------- 11. NEWSLETTER ---------- */
+$('#newsletter').addEventListener('submit', e => {
+  e.preventDefault(); $('#news-msg').textContent = 'Cảm ơn bạn! Mã giảm 10% đã được gửi tới email: AURA10';
+  e.target.reset();
+});
+
+/* ---------- 12. SCROLL REVEAL ---------- */
+const io = new IntersectionObserver(entries => entries.forEach(en => {
+  if (en.isIntersecting) { en.target.classList.add('visible'); io.unobserve(en.target); }
+}), { threshold: .12 });
+const observeReveal = () => $$('.reveal:not(.visible)').forEach(el => io.observe(el));
+
+/* ---------- KHỞI TẠO ---------- */
+renderGrid(); renderQuiz(); renderCart();
+// Lưới sản phẩm hiện dần khi cuộn tới
+$$('#grid').forEach(g => g.classList.add('reveal', 'scale'));
+observeReveal();
+refreshIcons();
+window.addEventListener('load', refreshIcons);
+</script>
+</body>
+</html>
